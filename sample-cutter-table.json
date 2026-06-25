@@ -1,0 +1,21 @@
+{
+  "_comment": "This is a TEMPLATE showing the format the app expects. Replace these example entries with your own table, typed in from your office copy of the Cutter-Sanborn Three-Figure Author Table. Keys are name fragments (capitalize first letter only, as printed). Values are the 3-digit numbers. The app finds the LONGEST matching fragment for whatever name you type in, exactly as the real table is meant to be used.",
+  
+  "Smith": 642,
+  "Smith B": 643,
+  "Smith C": 644,
+  "Smith D": 645,
+  "Smith J": 651,
+  "Smith M": 655,
+  "Adams": 211,
+  "Adams J": 214,
+  "Adams M": 215,
+  "Allen": 425,
+  "Allen J": 427,
+  "Johnson": 745,
+  "Johnson J": 749,
+  "Williams": 721,
+  "Williams J": 724,
+  "Wilson": 746,
+  "Wilson J": 749
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Library Cutter Number Generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>📚 Cutter-Sanborn Number Generator</h1>
+  <p class="subtitle">Uses YOUR uploaded Cutter-Sanborn table data</p>
+
+  <!-- ============ TABLE UPLOAD SECTION ============ -->
+  <section class="card">
+    <h2>0. Load Your Cutter-Sanborn Table</h2>
+    <p class="hint">
+      Upload a JSON file you've built yourself from your office copy of the
+      Cutter-Sanborn Three-Figure Author Table. Format: a flat object of
+      <code>"NameFragment": number</code> pairs (e.g. <code>"Smith": 642</code>).
+      A sample template is included separately to show the exact shape.
+    </p>
+    <input type="file" id="tableFile" accept=".json">
+    <p id="tableStatus" class="hint">No table loaded yet — generation is disabled until you upload one.</p>
+  </section>
+
+  <!-- ============ INPUT SECTION ============ -->
+  <section class="card">
+    <h2>1. Enter Author</h2>
+
+    <label for="lastName">Author Last Name *</label>
+    <input type="text" id="lastName" placeholder="e.g. Johnson">
+
+    <label for="firstName">Author First Name (optional, helps avoid duplicates)</label>
+    <input type="text" id="firstName" placeholder="e.g. Mary">
+
+    <label for="title">Work Title (optional, used only if author has no name, e.g. anonymous works)</label>
+    <input type="text" id="title" placeholder="e.g. Treasure Island">
+
+    <button id="generateBtn" disabled>Generate Cutter Number</button>
+  </section>
+
+  <!-- ============ RESULT BAR ============ -->
+  <section class="card result-card" id="resultCard" style="display:none;">
+    <h2>Result</h2>
+    <div class="result-bar" id="resultBar">--</div>
+    <div class="result-buttons">
+      <button id="saveBtn">💾 Save to Log</button>
+      <button id="newBtn">➕ Enter New Name</button>
+    </div>
+  </section>
+
+  <!-- ============ LIBRARY LOG / HOLDINGS ============ -->
+  <section class="card">
+    <h2>2. Library Holdings</h2>
+    <p id="holdingsCount">Total entries: 0</p>
+    <button id="previewBtn">👁 Preview All Holdings</button>
+
+    <div id="previewArea" style="display:none;">
+      <table id="holdingsTable">
+        <thead>
+          <tr>
+            <th><input type="checkbox" id="selectAll"></th>
+            <th>Author</th>
+            <th>Cutter No.</th>
+            <th>Title</th>
+            <th>Date Added</th>
+          </tr>
+        </thead>
+        <tbody id="holdingsBody">
+          <!-- rows injected by JS -->
+        </tbody>
+      </table>
+
+      <div class="result-buttons">
+        <button id="deleteSelectedBtn">🗑 Delete Selected</button>
+        <button id="deleteAllBtn" class="danger">⚠ Delete All</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BACKUP SECTION ============ -->
+  <section class="card">
+    <h2>3. Backup</h2>
+    <p class="hint">localStorage lives only on this device/browser. Export regularly so you don't lose your catalog.</p>
+    <div class="result-buttons">
+      <button id="exportBtn">⬇ Export Backup (.json)</button>
+      <button id="importBtn">⬆ Import Backup</button>
+    </div>
+    <input type="file" id="importFile" accept=".json" style="display:none;">
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
